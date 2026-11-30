@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: mohalla, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: mohalla }
+    volumes: [ "pgdata:/var/lib/postgresql/data", "./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro", "./db/migration_002_production.sql:/docker-entrypoint-initdb.d/02-production.sql:ro" ]
+    healthcheck: { test: ["CMD-SHELL","pg_isready -U mohalla"], interval: 5s, retries: 10 }
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    depends_on: { db: { condition: service_healthy } }
+    ports: [ "127.0.0.1:3000:3000" ]   # put nginx/Caddy with HTTPS in front
+    volumes: [ "uploads:/data/uploads" ]
+  backup:
+    build: { context: ., dockerfile: Dockerfile.backup }
+    restart: unless-stopped
+    env_file: .env
+    depends_on: { db: { condition: service_healthy } }
+    volumes: [ "backups:/backups" ]
+volumes: { pgdata: {}, uploads: {}, backups: {} }
