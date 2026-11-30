@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohalla Mart – Local Kirana Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6ef;--sf:#fff;--tx:#1d2a22;--mu:#66736b;--br:#dfe4d8;--g:#1f5b3a;--gt:#fff;--y:#f2a900;--r:#c8402b;--ok:#2e8b57;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--sf:#1b261f;--tx:#eaf0e8;--mu:#9aa89f;--br:#2c3a31;--g:#5bbf88;--gt:#0e1a12;--y:#f5b82e;--r:#ef6a55;--ok:#5bbf88}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;margin:0;line-height:1.15}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{background:var(--g);color:var(--gt);padding:10px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+header h1{font-size:22px}header small{opacity:.85}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 14px;background:var(--g);color:var(--gt);font-weight:600}
+button.s{background:transparent;color:var(--tx);border:1px solid var(--br)}button.y{background:var(--y);color:#222}button.d{background:var(--r);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+input,select{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--br);border-radius:8px;background:var(--sf);color:var(--tx)}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+.card{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:14px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button{background:var(--sf);color:var(--tx);border:1px solid var(--br)}.tabs button.on{background:var(--g);color:var(--gt);border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.it{background:var(--sf);border:1px solid var(--br);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.ph{height:110px;background:var(--bg);display:grid;place-items:center;font-size:44px}.ph img{width:100%;height:110px;object-fit:cover}
+.it div.b{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}.mu{color:var(--mu);font-size:13px}.pr{font-weight:800;font-size:17px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}.stats div{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:12px}.stats b{font:800 26px "Baloo 2",system-ui}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--y);color:#222}.tag.ok{background:var(--ok);color:#fff}
+.steps{display:flex;margin:12px 0}.steps div{flex:1;text-align:center;font-size:11px;color:var(--mu);position:relative}
+.steps div:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--br);margin:0 auto 4px}.steps .dn{color:var(--tx);font-weight:700}.steps .dn:before{background:var(--ok)}
+svg.map{width:100%;height:auto;background:var(--bg);border-radius:10px;border:1px solid var(--br)}
+.tabsr{display:flex;gap:8px;margin:12px 0}.tabsr button{flex:1}
+.hero{text-align:center;padding:26px 8px 8px}.hero h2{font-size:30px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:linear-gradient(120deg,var(--g),#2f7d52);box-shadow:0 2px 10px #0003}
+header h1:before{content:"🛒 "}
+.card{box-shadow:0 1px 3px #0000000f}
+.it{transition:transform .15s,box-shadow .15s}.it:hover{transform:translateY(-3px);box-shadow:0 8px 18px #0002}
+.ph{background:linear-gradient(135deg,#f2a90026,#1f5b3a1f)}.ph img{transition:transform .25s}.it:hover .ph img{transform:scale(1.06)}
+.pr{color:var(--g)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 -2px}.chips button{white-space:nowrap;border-radius:99px;background:var(--sf);color:var(--tx);border:1px solid var(--br);padding:6px 14px}.chips button.on{background:var(--y);color:#222;border-color:var(--y)}
+.cbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:600px;margin:0 auto;z-index:8;background:var(--g);color:var(--gt);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 24px #0005;font-weight:700}
+.toast{position:fixed;top:calc(70px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:600;z-index:20;animation:tin .25s}
+@keyframes tin{from{opacity:0;transform:translate(-50%,-8px)}}
+.hero{background:linear-gradient(135deg,#1f5b3a,#2f7d52);color:#fff;border-radius:16px;padding:34px 18px;margin-bottom:6px}.hero .mu{color:#ffffffd0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}.feat div{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start}.feat span{font-size:26px}
+.steps .dn:before{box-shadow:0 0 0 4px #2e8b5733}
+.steps div:not(:last-child):after{content:"";position:absolute;top:6px;left:60%;width:80%;height:2px;background:var(--br);z-index:-1}.steps .dn:not(:last-child):after{background:var(--ok)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{padding-bottom:70px}
+body{font-family:Hind,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;background:radial-gradient(circle at 1px 1px,var(--br) 1px,transparent 0) 0 0/22px 22px,var(--bg)}
+header{padding:12px 18px 14px;margin-bottom:12px}
+header:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:repeating-linear-gradient(90deg,var(--y) 0 24px,#fff 24px 48px);border-radius:0 0 14px 14px;box-shadow:0 3px 6px #0002}
+header h1{font-size:25px;letter-spacing:.2px}
+.card{border-radius:16px;padding:16px;box-shadow:0 2px 8px #1f5b3a14}
+.tabs button{border-radius:99px;padding:8px 18px;transition:background .15s}.tabs button:hover:not(.on){background:var(--bg)}
+button{transition:filter .15s,transform .1s}button:hover{filter:brightness(1.1)}button:active{transform:scale(.97)}
+button.y{background:linear-gradient(180deg,#ffc73d,var(--y));box-shadow:0 2px 0 #b57c00}
+.it{border-radius:18px;border:1px solid var(--br)}
+.ph{height:130px;font-size:58px}.ph img{height:130px}
+.it .b{gap:6px;padding:12px}.it .b b{font-size:16px;line-height:1.25}
+.tag2{align-self:flex-start;font-size:11px;font-weight:600;padding:1px 9px;border-radius:99px;background:#1f5b3a1a;color:var(--g)}
+.pr{font:800 20px "Baloo 2",system-ui}
+button.add{border-radius:99px;padding:6px 16px;background:var(--y);color:#222;box-shadow:0 2px 0 #b57c00}
+.hero{position:relative;overflow:hidden;padding:40px 18px 34px;border-radius:22px;background:radial-gradient(circle at 12% 20%,#ffffff22 0 60px,transparent 61px),radial-gradient(circle at 90% 85%,#f2a90055 0 90px,transparent 91px),linear-gradient(135deg,#17492e,#2f7d52)}
+.hero h2{font-size:clamp(26px,5vw,40px);max-width:560px;margin:0 auto 8px}
+.hero .em{font-size:34px;letter-spacing:8px;margin-bottom:10px}
+.hero p{margin:0;font-size:17px}
+.feat div{border-radius:16px;box-shadow:0 2px 8px #1f5b3a14}
+.stats div{border-radius:16px;border-left:5px solid var(--y)}.stats div:nth-child(even){border-left-color:var(--g)}
+.tabsr button.s{border-radius:99px}.tabsr button{border-radius:99px}
+input,select{border-radius:10px;padding:10px 12px;transition:border-color .15s}input:hover,select:hover{border-color:var(--g)}
+svg.map{background:linear-gradient(var(--br) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--br) 1px,transparent 1px) 0 0/20px 20px,var(--bg);border-radius:14px}
+svg.map circle[stroke]{filter:drop-shadow(0 0 6px var(--y))}
+.steps .dn{color:var(--g)}
+.tag{letter-spacing:.2px;padding:3px 11px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<header><div><h1>Mohalla Mart</h1><small id="sub">Your neighbourhood kirana, delivered</small></div><div id="hr"></div></header>
+<div class="wrap" id="app"></div>
+<script>
+const K='mohalla-v1',KM='mohalla-me',CATS=['Grocery','Beverages','Snacks','Dairy','Household'],ST=['Placed','Accepted','Packed','On the way','Delivered'];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+Math.random().toString(36).slice(2,8),rs=n=>'₹'+Number(n).toLocaleString('en-IN');
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S)S={vendors:[{id:'v1',shop:'Sharma Kirana Store',owner:'Ramesh Sharma',area:'Lower Bazaar',phone:'9800000001',user:'sharma',pass:'vendor123',on:1}],
+items:[['Basmati Rice 1kg','Grocery',95,'🍚'],['Toor Dal 1kg','Grocery',140,'🫘'],['Masala Chai 250g','Beverages',120,'🍵'],['Cold Drink 750ml','Beverages',40,'🥤'],['Namkeen Mix','Snacks',30,'🥨'],['Amul Milk 1L','Dairy',66,'🥛']].map((a,i)=>({id:'i'+i,vid:'v1',n:a[0],c:a[1],p:a[2],e:a[3],img:''})),
+users:[{id:'u1',name:'Demo Customer',phone:'9999999999',pass:'1234'}],orders:[]};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let me=null;try{me=JSON.parse(localStorage.getItem(KM))}catch(e){}
+let dropPos=null,addrDraft='',wid=null,lastW=0,lr='c',reg=false,tab='',cart={},flt={v:'',c:'',q:''},img='',msg='';
+const vend=id=>S.vendors.find(v=>v.id==id)||{shop:'(removed)'};
+const setMe=m=>{me=m;tab='';try{localStorage.setItem(KM,JSON.stringify(m))}catch(e){}};
+const val=id=>($('#'+id)?.value||'').trim();
+
+function render(){
+  $('#hr').innerHTML=me?`<small>${esc(me.name)} (${{c:'Customer',v:'Vendor',r:'Rider',a:'Admin'}[me.r]})</small> <button class="s" style="color:var(--gt);border-color:#fff8" data-a="out">Log out</button>`:'';
+  $('#app').innerHTML=!me?loginV():me.r=='c'?custV():me.r=='v'?vendV():me.r=='r'?riderV():adminV();
+}
+function loginV(){
+  const hint={c:'Demo: phone 9999999999 / pin 1234',v:'Demo: sharma / vendor123 (admin creates real vendors)',a:'Demo: admin / admin123',r:'Demo: rider / rider123'}[lr];
+  return `<div class="hero"><div class="em" aria-hidden="true">🍚 🥛 🍵 🥨 🧴 🥤</div><h2>Shop from every kirana in your mohalla</h2><p class="mu">Fresh stock, local prices, and a live map of your delivery.</p></div>
+  <div class="feat"><div><span>🏪</span><p><b>Local shops</b><br><span class="mu" style="font-size:13px">Verified kirana stores added by the market admin.</span></p></div><div><span>🧺</span><p><b>One cart</b><br><span class="mu" style="font-size:13px">Mix items from several shops in one checkout.</span></p></div><div><span>🛵</span><p><b>Live tracking</b><br><span class="mu" style="font-size:13px">Watch your rider move on the map.</span></p></div></div>
+  <div class="card" style="max-width:420px;margin:14px auto">
+  <div class="tabsr">${[['c','Customer'],['v','Vendor'],['r','Rider'],['a','Admin']].map(x=>`<button class="${lr==x[0]?'':'s'}" data-a="role" data-i="${x[0]}">${x[1]}</button>`).join('')}</div>
+  ${lr=='c'&&reg?`<label>Full name</label><input id="nm" autocomplete="name">`:''}
+  <label>${lr=='c'?'Mobile number':'Username'}</label><input id="u" autocomplete="username">
+  <label>${lr=='c'?'PIN / password':'Password'}</label><input id="p" type="password" autocomplete="current-password">
+  <p class="mu" style="color:var(--r);margin:8px 0 0">${esc(msg)}</p>
+  <div class="row" style="margin-top:12px"><button data-a="login">${reg?'Create account':'Log in'}</button>
+  ${lr=='c'?`<button class="s" data-a="reg">${reg?'I have an account':'New customer? Register'}</button>`:''}</div>
+  <p class="mu">${hint}</p></div>`;
+}
+/* ---------- CUSTOMER ---------- */
+function custV(){
+  tab=tab||'shop';const n=Object.values(cart).reduce((a,b)=>a+b,0);
+  const T=`<div class="tabs">${[['shop','Shop'],['cart','Cart ('+n+')'],['orders','My orders & tracking']].map(x=>`<button class="${tab==x[0]?'on':''}" data-a="tab" data-i="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+  if(tab=='shop'){
+    const act=S.vendors.filter(v=>v.on);const bar=n?`<div class="cbar"><span>${n} item${n>1?'s':''} in cart</span><button class="y" data-a="tab" data-i="cart">View cart</button></div>`:'';
+    const L=S.items.filter(i=>act.some(v=>v.id==i.vid)&&(!flt.v||i.vid==flt.v)&&(!flt.c||i.c==flt.c)&&i.n.toLowerCase().includes(flt.q.toLowerCase()));
+    return T+bar+`<div class="card"><div class="two"><div><label>Shop</label><select data-f="v"><option value="">All shops</option>${act.map(v=>`<option value="${v.id}" ${flt.v==v.id?'selected':''}>${esc(v.shop)} – ${esc(v.area)}</option>`).join('')}</select></div>
+    <div><label>Category</label><select data-f="c"><option value="">All</option>${CATS.map(c=>`<option ${flt.c==c?'selected':''}>${c}</option>`).join('')}</select></div></div>
+    <label>Search</label><input data-f="q" value="${esc(flt.q)}" placeholder="Rice, chai, milk…"></div>
+    <div class="chips">${['',...CATS].map(c=>`<button class="${flt.c==c?'on':''}" data-a="chip" data-i="${c}">${c||'All'}</button>`).join('')}</div><div class="grid">${L.map(i=>`<div class="it"><div class="ph">${i.img?`<img src="${i.img}" alt="${esc(i.n)}">`:i.e||'🛒'}</div><div class="b"><b>${esc(i.n)}</b><span class="tag2">${i.c}</span><span class="mu">🏪 ${esc(vend(i.vid).shop)}</span><div class="row" style="margin-top:auto"><span class="pr">${rs(i.p)}</span><button class="add" data-a="add" data-i="${i.id}" aria-label="Add ${esc(i.n)} to cart">+ Add</button></div></div></div>`).join('')||'<p class="mu">No items match. Clear a filter to see more.</p>'}</div>`;
+  }
+  if(tab=='cart'){
+    const L=Object.entries(cart).map(([id,q])=>({i:S.items.find(x=>x.id==id),q})).filter(x=>x.i);
+    if(!L.length)return T+'<div class="card">Your cart is empty. Add items from the Shop tab.</div>';
+    const tot=L.reduce((a,x)=>a+x.i.p*x.q,0);
+    return T+`<div class="card">${L.map(x=>`<div class="row" style="padding:6px 0"><div><b>${esc(x.i.n)}</b><div class="mu">${esc(vend(x.i.vid).shop)} · ${rs(x.i.p)}</div></div><div><button class="s" data-a="dec" data-i="${x.i.id}">−</button> <b>${x.q}</b> <button class="s" data-a="inc" data-i="${x.i.id}">+</button></div></div>`).join('')}
+    <hr style="border:0;border-top:1px solid var(--br)"><div class="row"><b>Total</b><span class="pr">${rs(tot)}</span></div>
+    <label>Delivery address</label><input id="ad" value="${esc(addrDraft)}" placeholder="House no., lane, landmark"><button class="s" style="margin-top:8px" data-a="mypos">📍 ${dropPos?'Location pinned ✓ (tap to update)':'Pin my location for live delivery'}</button><label>Payment</label><select id="pm"><option>Cash on delivery</option><option>UPI on delivery</option></select>
+    <p class="mu" style="color:var(--r)">${esc(msg)}</p><button class="y" data-a="place">Place order</button></div>`;
+  }
+  const O=S.orders.filter(o=>o.cid==me.id).sort((a,b)=>b.at-a.at);
+  return T+(O.map(o=>track(o,1)).join('')||'<div class="card">No orders yet. Your live tracker will show up here.</div>');
+}
+function track(o,cust){if(o.gps)return gpsTrack(o,cust);
+  const t=o.prog||0,sx=30,sy=120,cx=120,cy=15,ex=270,ey=40,x=(1-t)**2*sx+2*(1-t)*t*cx+t*t*ex,y=(1-t)**2*sy+2*(1-t)*t*cy+t*t*ey;
+  const eta=o.status==4?'Delivered':o.status==3?Math.max(1,Math.ceil((1-t)*12))+' min away':'Waiting for shop';
+  return `<div class="card"><div class="row"><div><b>${esc(vend(o.vid).shop)}</b> <span class="mu">#${o.id.slice(-5).toUpperCase()} · ${new Date(o.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span></div><span class="tag ${o.status==4?'ok':''}">${ST[o.status]}</span></div>
+  <div class="mu">${o.lines.map(l=>l.q+'× '+esc(l.n)).join(', ')} · <b>${rs(o.total)}</b> · ${esc(o.pm)}</div>
+  <div class="steps">${ST.map((s,i)=>`<div class="${i<=o.status?'dn':''}">${s}</div>`).join('')}</div>
+  <svg class="map" viewBox="0 0 300 150" role="img" aria-label="Delivery route map"><path d="M30 120 Q120 15 270 40" fill="none" stroke="var(--mu)" stroke-width="3" stroke-dasharray="6 6"/>
+  <text x="30" y="142" font-size="11" fill="var(--tx)" text-anchor="middle">Shop</text><text x="270" y="62" font-size="11" fill="var(--tx)" text-anchor="middle">Home</text>
+  <circle cx="${sx}" cy="${sy}" r="7" fill="var(--g)"/><circle cx="${ex}" cy="${ey}" r="7" fill="var(--r)"/>
+  ${o.status>=3?`<circle cx="${x}" cy="${y}" r="9" fill="var(--y)" stroke="#222" stroke-width="2"/><text x="${x}" y="${y+4}" font-size="11" text-anchor="middle">🛵</text>`:''}</svg>
+  <div class="row" style="margin-top:8px"><b>${eta}</b>${cust&&o.status<4?`<button class="s" data-a="adv" data-i="${o.id}">Demo: move to next stage</button>`:''}</div></div>`;
+}
+/* ---------- VENDOR ---------- */
+function vendV(){
+  tab=tab||'ord';const T=`<div class="tabs">${[['ord','Orders'],['itm','My items']].map(x=>`<button class="${tab==x[0]?'on':''}" data-a="tab" data-i="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+  const v=vend(me.id);
+  if(tab=='ord'){const O=S.orders.filter(o=>o.vid==me.id).sort((a,b)=>b.at-a.at);
+    return T+(O.map(o=>`${track(o,0).replace(/<\/div>$/,'')}${o.status<4?`<button class="y" data-a="adv" data-i="${o.id}">${['Accept order','Mark packed','Dispatch (demo, no GPS)','Mark delivered'][o.status]}</button>`:''}<div class="mu">Deliver to: ${esc(o.addr)} · ${esc(S.users.find(u=>u.id==o.cid)?.name||'')}</div></div>`).join('')||'<div class="card">No orders yet. New orders appear here instantly.</div>');}
+  const mine=S.items.filter(i=>i.vid==me.id);
+  return T+`<div class="card"><h3>Add an item to ${esc(v.shop)}</h3><div class="two"><div><label>Item name</label><input id="in" placeholder="e.g. Frooti 600ml"></div><div><label>Category</label><select id="ic">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div></div>
+  <div class="two"><div><label>Price (₹)</label><input id="ip" type="number" min="1"></div><div><label>Photo</label><input id="if" type="file" accept="image/*"></div></div>
+  <div id="pv" class="mu" style="margin-top:6px">${img?`<img src="${img}" alt="Preview" height="70" style="border-radius:8px">`:'No photo chosen – an emoji tile will be used.'}</div>
+  <p style="color:var(--r)">${esc(msg)}</p><button data-a="addItem">Save item</button></div>
+  <div class="grid">${mine.map(i=>`<div class="it"><div class="ph">${i.img?`<img src="${i.img}" alt="${esc(i.n)}">`:i.e||'🛒'}</div><div class="b"><b>${esc(i.n)}</b><span class="mu">${i.c}</span><span class="pr">${rs(i.p)}</span><button class="d" data-a="delItem" data-i="${i.id}">Remove</button></div></div>`).join('')||'<p class="mu">No items yet. Add your first one above.</p>'}</div>`;
+}
+/* ---------- ADMIN ---------- */
+function adminV(){
+  tab=tab||'ov';const T=`<div class="tabs">${[['ov','Overview'],['vn','Vendors']].map(x=>`<button class="${tab==x[0]?'on':''}" data-a="tab" data-i="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+  if(tab=='ov'){const live=S.orders.filter(o=>o.status==3),rev=S.orders.filter(o=>o.status==4).reduce((a,o)=>a+o.total,0);
+    return T+`<div class="stats"><div><b>${S.vendors.length}</b><div class="mu">Vendors</div></div><div><b>${S.items.length}</b><div class="mu">Items listed</div></div><div><b>${S.orders.length}</b><div class="mu">Orders</div></div><div><b>${live.length}</b><div class="mu">Out for delivery</div></div><div><b>${rs(rev)}</b><div class="mu">Delivered value</div></div></div>
+    <h3 style="margin-bottom:8px">All orders</h3>${S.orders.sort((a,b)=>b.at-a.at).map(o=>track(o,0)).join('')||'<div class="card">No orders yet.</div>'}`;}
+  return T+`<div class="card"><h3>Create a vendor</h3><div class="two"><div><label>Shop name</label><input id="vs"></div><div><label>Owner name</label><input id="vo"></div></div>
+  <div class="two"><div><label>Area / lane</label><input id="va"></div><div><label>Phone</label><input id="vp" inputmode="tel"></div></div>
+  <div class="two"><div><label>Login username</label><input id="vu"></div><div><label>Login password</label><input id="vw"></div></div>
+  <p style="color:var(--r)">${esc(msg)}</p><button data-a="addV">Create vendor</button></div>
+  ${S.vendors.map(v=>`<div class="card row"><div><b>${esc(v.shop)}</b> <span class="tag ${v.on?'ok':''}">${v.on?'Active':'Paused'}</span><div class="mu">${esc(v.owner)} · ${esc(v.area)} · ${esc(v.phone)}<br>Login: ${esc(v.user)} / ${esc(v.pass)} · ${S.items.filter(i=>i.vid==v.id).length} items</div></div>
+  <div><button class="s" data-a="togV" data-i="${v.id}">${v.on?'Pause':'Activate'}</button> <button class="d" data-a="delV" data-i="${v.id}">Delete</button></div></div>`).join('')}`;
+}
+/* ---------- ACTIONS ---------- */
+let DB=null,LOC={},dbMsg=``;
+const rr=()=>{if(me&&['orders','ord','ov','rd'].includes(tab))render()};
+function push(o){o.u=Date.now();save();if(DB)DB.collection('orders').doc(o.id).set(JSON.parse(JSON.stringify(o))).catch(()=>{})}
+(async()=>{try{DB=await claude.use('db')}catch(e){}
+ if(!DB){dbMsg=`Shared sync is off: live GPS only works on this device.`;return}
+ DB.collection('orders').onSnapshot(s=>{let c=0;s.docs.forEach(d=>{const r=d.data();if(!r)return;const o=S.orders.find(x=>x.id==r.id);if(!o){S.orders.push({...r});c=1}else if((r.u||0)>(o.u||0)){Object.assign(o,r);c=1}});if(c){save();rr()}},()=>{});
+ DB.collection('loc').onSnapshot(s=>{s.docs.forEach(d=>{const r=d.data();if(r)LOC[d.id]=r});rr()},()=>{})})();
+function hav(a,b,c,d){const p=Math.PI/180,q=Math.sin((c-a)*p/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin((d-b)*p/2)**2;return 12742*Math.asin(Math.sqrt(q))}
+function gpsTrack(o,cust){
+ const L=LOC[o.id],P=[];if(L&&L.trail)for(let i=0;i<L.trail.length;i+=2)P.push([L.trail[i],L.trail[i+1]]);
+ const R=P.length?P[P.length-1]:null,D=o.drop?[o.drop.lat,o.drop.lng]:null,A2=D?[...P,D]:P;
+ let map=`<p class='mu'>Waiting for the rider’s first GPS fix…</p>`,eta=o.status==4?`Delivered`:`Live GPS`;
+ if(A2.length){const la=A2.map(p=>p[0]),ln=A2.map(p=>p[1]),k=Math.cos(la[0]*Math.PI/180),a0=Math.min(...la),a1=Math.max(...la),b0=Math.min(...ln),b1=Math.max(...ln),s=Math.min(250/Math.max((b1-b0)*k,1e-4),100/Math.max(a1-a0,1e-4)),X=g=>(150+(g-(b0+b1)/2)*k*s).toFixed(1),Y=a=>(75-(a-(a0+a1)/2)*s).toFixed(1);
+  map=`<svg class='map' viewBox='0 0 300 150' role='img' aria-label='Live rider location map'><polyline points='${P.map(p=>X(p[1])+','+Y(p[0])).join(' ')}' fill='none' stroke='var(--g)' stroke-width='3' stroke-linecap='round'/>${D?`<circle cx='${X(D[1])}' cy='${Y(D[0])}' r='8' fill='var(--r)'/><text x='${X(D[1])}' y='${Y(D[0])-12}' font-size='11' text-anchor='middle' fill='var(--tx)'>Home</text>`:``}${R?`<circle cx='${X(R[1])}' cy='${Y(R[0])}' r='9' fill='var(--y)' stroke='#222' stroke-width='2'/><text x='${X(R[1])}' y='${+Y(R[0])+4}' font-size='11' text-anchor='middle'>🛵</text>`:``}</svg>`;
+  if(o.status<4&&R&&D){const d=hav(R[0],R[1],D[0],D[1]);eta=d<.05?`Arriving now`:`${d.toFixed(1)} km away · about ${Math.max(1,Math.round(d/20*60))} min`}}
+ const ago=L?Math.max(0,Math.round((Date.now()-L.t)/1000)):null;
+ return `<div class='card'><div class='row'><div><b>${esc(o.shop||vend(o.vid).shop)}</b> <span class='mu'>#${o.id.slice(-5).toUpperCase()}</span></div><span class='tag ${o.status==4?`ok`:``}'>${ST[o.status]}</span></div><div class='mu'>${o.lines.map(l=>l.q+`× `+esc(l.n)).join(`, `)} · <b>${rs(o.total)}</b></div><div class='steps'>${ST.map((s,i)=>`<div class='${i<=o.status?`dn`:``}'>${s}</div>`).join(``)}</div>${map}<div class='row' style='margin-top:8px'><b>${eta}</b>${ago!==null&&o.status<4?`<span class='mu'>● updated ${ago}s ago</span>`:``}${R?`<a href='https://www.google.com/maps?q=${Number(R[0])},${Number(R[1])}' target='_blank' rel='noopener'>Open in Maps</a>`:``}</div></div>`}
+function riderV(){tab='rd';ensureWatch();const O=S.orders.filter(o=>o.status==2||(o.status==3&&o.gps&&o.rider==me.id)).sort((a,b)=>a.at-b.at);
+ return `<div class='card'><b>GPS delivery</b><p class='mu' style='margin:4px 0 0'>${esc(dbMsg)||`Your phone’s location is shared live with the customer while a delivery is on the way. Keep this page open and allow location access.`}</p></div>`+(O.map(o=>`<div class='card'><div class='row'><b>${esc(o.shop||vend(o.vid).shop)}</b><span class='tag'>${ST[o.status]}</span></div><div class='mu'>${o.lines.map(l=>l.q+`× `+esc(l.n)).join(`, `)} · ${rs(o.total)} · ${esc(o.pm)}</div><div>Deliver to: ${esc(o.addr)}</div>${o.drop?`<a href='https://www.google.com/maps?q=${Number(o.drop.lat)},${Number(o.drop.lng)}' target='_blank' rel='noopener'>Open drop-off in Maps</a>`:`<span class='mu'>Customer did not pin a location.</span>`}<div class='row' style='margin-top:8px'>${o.status==2?`<button class='y' data-a='go' data-i='${o.id}'>Start delivery and share GPS</button>`:`<span class='mu'>Sharing live location${LOC[o.id]?` · last fix ${Math.round((Date.now()-LOC[o.id].t)/1000)}s ago`:``}</span><button data-a='done' data-i='${o.id}'>Mark delivered</button>`}</div></div>`).join(``)||`<div class='card'>No orders ready for pickup. They appear here once a vendor marks them packed.</div>`)}
+function ensureWatch(){if(wid!==null||!navigator.geolocation||!me||me.r!='r')return;wid=navigator.geolocation.watchPosition(p=>{const n=Date.now();if(!me||n-lastW<4000)return;lastW=n;S.orders.filter(o=>o.status==3&&o.gps&&o.rider==me.id).forEach(o=>{const q=LOC[o.id]||{},tr=[...(q.trail||[]),p.coords.latitude,p.coords.longitude].slice(-120),d={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy),t:n,trail:tr};LOC[o.id]=d;if(DB)DB.collection('loc').doc(o.id).set(d).catch(()=>{});rr()})},()=>toast(`Location blocked. Allow location access to share your delivery.`),{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
+const A={
+chip(i){flt.c=i;render()},
+mypos(){addrDraft=val('ad');if(!navigator.geolocation){toast(`Location is not available on this device.`);return}navigator.geolocation.getCurrentPosition(p=>{dropPos={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};render()},()=>toast(`Location blocked. Allow access or type your address.`),{enableHighAccuracy:true,timeout:15000})},
+go(i){const o=S.orders.find(x=>x.id==i);if(!o)return;if(!navigator.geolocation){toast(`This device has no GPS.`);return}o.status=3;o.gps=1;o.rider=me.id;o.prog=0;push(o);ensureWatch();render()},
+done(i){const o=S.orders.find(x=>x.id==i);if(!o)return;o.status=4;push(o);if(wid!==null&&!S.orders.some(x=>x.status==3&&x.gps&&x.rider==me.id)){navigator.geolocation.clearWatch(wid);wid=null}render()},
+role(i){lr=i;reg=false;msg='';render()},reg(){reg=!reg;msg='';render()},
+login(){const u=val('u'),p=val('p');msg='';
+  if(lr=='r'){u=='rider'&&p=='rider123'?setMe({r:'r',name:'Delivery rider',id:'r1'}):msg='Wrong rider username or password.'}
+  else if(lr=='a'){u=='admin'&&p=='admin123'?setMe({r:'a',name:'Admin',id:'a'}):msg='Wrong admin username or password.'}
+  else if(lr=='v'){const v=S.vendors.find(x=>x.user==u&&x.pass==p);v?(v.on?setMe({r:'v',name:v.shop,id:v.id}):msg='This shop is paused. Contact the market admin.'):msg='Wrong username or password.'}
+  else if(reg){const n=val('nm');if(!n||!/^\d{10}$/.test(u)||p.length<4)msg='Enter your name, a 10-digit mobile number and a PIN of 4+ characters.';else if(S.users.some(x=>x.phone==u))msg='This number is already registered. Log in instead.';else{const c={id:uid('u'),name:n,phone:u,pass:p};S.users.push(c);save();setMe({r:'c',name:n,id:c.id})}}
+  else{const c=S.users.find(x=>x.phone==u&&x.pass==p);c?setMe({r:'c',name:c.name,id:c.id}):msg='Number or PIN not found. New here? Register first.'}
+  render()},
+out(){me=null;try{localStorage.removeItem(KM)}catch(e){}cart={};msg='';render()},
+tab(i){tab=i;msg='';img='';render()},
+add(i){cart[i]=(cart[i]||0)+1;render();toast('Added to cart')},inc(i){cart[i]++;render()},dec(i){if(--cart[i]<1)delete cart[i];render()},
+place(){const a=val('ad');if(!a){msg='Enter a delivery address.';return render()}
+  const by={};Object.entries(cart).forEach(([id,q])=>{const it=S.items.find(x=>x.id==id);if(it)(by[it.vid]=by[it.vid]||[]).push({n:it.n,p:it.p,q})});
+  const pm=val('pm');Object.entries(by).forEach(([vid,L])=>S.orders.push({id:uid('o'),cid:me.id,vid,lines:L,total:L.reduce((s,l)=>s+l.p*l.q,0),addr:a,drop:dropPos,shop:vend(vid).shop,pm,status:0,prog:0,at:Date.now()}));
+  S.orders.filter(o=>!o.u).forEach(push);cart={};msg='';dropPos=null;addrDraft='';tab='orders';render()},
+adv(i){const o=S.orders.find(x=>x.id==i);if(o&&o.status<4){o.status++;if(o.status==3)o.prog=0.02;push(o);render()}},
+addItem(){const n=val('in'),p=+val('ip');if(!n||!(p>0)){msg='Enter an item name and a price above zero.';return render()}
+  S.items.push({id:uid('i'),vid:me.id,n,c:val('ic'),p,e:{Beverages:'🥤',Snacks:'🍿',Dairy:'🥛',Household:'🧴'}[val('ic')]||'🛒',img});img='';msg='';save();render()},
+delItem(i){S.items=S.items.filter(x=>x.id!=i);save();render()},
+addV(){const f=['vs','vo','va','vp','vu','vw'].map(val);if(f.some(x=>!x)){msg='Fill in every field to create the vendor.';return render()}
+  if(S.vendors.some(v=>v.user==f[4])){msg='That username is taken. Pick another.';return render()}
+  S.vendors.push({id:uid('v'),shop:f[0],owner:f[1],area:f[2],phone:f[3],user:f[4],pass:f[5],on:1});msg='';save();render()},
+togV(i){const v=S.vendors.find(x=>x.id==i);v.on=v.on?0:1;save();render()},
+delV(i){if(!confirm('Delete this vendor and all their items?'))return;S.vendors=S.vendors.filter(x=>x.id!=i);S.items=S.items.filter(x=>x.vid!=i);save();render()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.i)});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.f){flt[t.dataset.f]=t.value;render()}
+  if(t.id=='if'&&t.files[0]){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.78);$('#pv').innerHTML=`<img src="${img}" alt="Preview" height="70" style="border-radius:8px">`};im.src=r.result};r.readAsDataURL(t.files[0])}});
+document.addEventListener('input',e=>{if(e.target.dataset.f=='q'){flt.q=e.target.value;const p=e.target.selectionStart;render();const q=document.querySelector('[data-f=q]');q.focus();q.setSelectionRange(p,p)}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&!me&&e.target.tagName=='INPUT')A.login()});
+/* live tracking engine: rider moves while status = On the way */
+setInterval(()=>{let ch=0;S.orders.forEach(o=>{if(o.status==3&&!o.gps){o.prog=Math.min(1,(o.prog||0)+.04);if(o.prog>=1){o.status=4;push(o)}ch=1}});
+  if(ch){save();if(me&&(tab=='orders'||tab=='ord'||tab=='ov'))render()}},1000);
+render();
+</script></body></html>
